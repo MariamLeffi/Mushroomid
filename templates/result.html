@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultat - MushroomID</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Résultat</h1>
+        <p class="subtitle">Analyse mycologique complète</p>
+
+        <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Champignon" class="result-img">
+
+        <div class="result-item">
+            <strong>Espèce :</strong> {{ species }}
+        </div>
+
+        <div class="result-item {% if toxicity == 'Toxique' %}toxic{% else %}safe{% endif %}">
+            <strong>Toxicité :</strong> {{ toxicity }}
+        </div>
+
+        <div class="result-item {% if 'Mortel' in level or 'dangereux' in level.lower() %}toxic{% else %}safe{% endif %}">
+            <strong>Niveau :</strong> {{ level }}
+        </div>
+
+        <a href="{{ url_for('index') }}">
+            <button>Analyser un autre champignon</button>
+        </a>
+
+        <footer>
+            MushroomID • Identification d'Espèce, Classe de Toxicité et Niveau
+        </footer>
+    </div>
+</body>
+</html>

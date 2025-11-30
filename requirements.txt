@@ -1,0 +1,8 @@
+flask
+torch
+torchvision
+pillow
+pandas
+numpy
+scikit-learn
+tqdm
